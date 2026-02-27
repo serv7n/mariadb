@@ -1,3 +1,5 @@
+version: "3.9"
+
 services:
   db:
     image: mariadb:11
@@ -19,19 +21,21 @@ services:
     volumes:
       - db_data:/var/lib/mysql
 
-    deploy:
-      resources:
-        limits:
-          cpus: "${DB_CPUS}"
-          memory: ${DB_MEMORY}
+    cpus: "${DB_CPUS}"
+    mem_limit: ${DB_MEMORY}
 
     healthcheck:
       test: ["CMD", "mariadb-admin", "ping", "-h", "localhost"]
       interval: 10s
       timeout: 5s
       retries: 5
+      
     networks:
-      mariadb:
-        external: true
+      - mariadb   
+
 volumes:
   db_data:
+
+networks:
+  mariadb:
+    external: true   
